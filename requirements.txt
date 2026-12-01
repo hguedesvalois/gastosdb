@@ -1,0 +1,15 @@
+# =============================================================================
+# requirements.txt
+# =============================================================================
+# Aqui estão as bibliotecas que o Python precisa para rodar o pipeline.
+# O comando no run.sh (pip install -r requirements.txt) lê esta lista
+# e instala tudo automaticamente
+# =============================================================================
+
+# pandas: lê arquivos CSV e planilhas e transforma tudo em tabelas.
+# A versão precisa ser pelo menos 2.2, mas pode ser até antes da 4.
+pandas>=2.2,<4
+
+# python-calamine: é o "motor" que sabe abrir o .xls antigo do Santander.
+# Sem ele, o pandas não consegue ler esse formato de planilha.
+python-calamine>=0.4

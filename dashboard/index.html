@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <!-- meta charset: diz ao navegador que o arquivo usa acentos (é, ç, ã). -->
+  <meta charset="utf-8">
+
+  <!-- viewport: faz a página se adaptar bem a celular e computador. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Meus gastos</title>
+
+  <!-- O CSS fica em outro arquivo para o HTML ficar limpo e fácil de ler. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!--
+    <main> é a área principal da página.
+    Tudo o que aparece na tela está dentro dele.
+  -->
+  <main class="app">
+
+    <!-- ==================================================================
+         CABEÇALHO
+         ================================================================== -->
+    <header class="cabecalho">
+      <p class="etiqueta">Projeto inicial · gastosDB</p>
+      <h1>Meus gastos</h1>
+      <p class="subtitulo">
+        Este painel lê o arquivo <code>output/financeiro.csv</code> e mostra
+        para onde foi o dinheiro.
+      </p>
+    </header>
+
+    <!--
+      Aqui aparece uma mensagem enquanto os dados estão sendo lidos.
+      O atributo "hidden" quer dizer: começa escondido.
+      O JavaScript mostra quando necessário.
+    -->
+    <p id="estado" class="estado" hidden>A ler os dados...</p>
+
+    <!-- Mensagem de erro amigável, também escondida no início. -->
+    <div id="erro" class="erro" hidden></div>
+
+    <!-- Se o JavaScript estiver desligado, avisamos o usuário. -->
+    <noscript>
+      <p class="erro">Este painel precisa de JavaScript para funcionar.</p>
+    </noscript>
+
+    <!-- ==================================================================
+         CARTÕES RESUMO
+         Cada <article> é um pequeno cartão com um número importante.
+         O JavaScript preenche os textos que estão dentro dos <strong>.
+         ================================================================== -->
+    <section class="cartoes" aria-label="Resumo geral">
+
+      <article class="cartao">
+        <h2>Total gasto</h2>
+        <strong id="card-total">—</strong>
+        <p>soma de todos os gastos</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Período</h2>
+        <strong id="card-periodo">—</strong>
+        <p>primeiro e último mês encontrados</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Média por mês</h2>
+        <strong id="card-media">—</strong>
+        <p>total dividido pela quantidade de meses</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Categoria principal</h2>
+        <strong id="card-categoria">—</strong>
+        <p>a que mais consumiu dinheiro</p>
+      </article>
+
+    </section>
+
+    <!-- ==================================================================
+         GRÁFICOS
+         Cada gráfico é só uma lista de barras feitas com <div>.
+         O JavaScript cria essas barras dentro das <div class="grafico">.
+         ================================================================== -->
+    <section class="graficos" aria-label="Gráficos de gastos">
+
+      <article class="cartao grafico-cartao">
+        <h2>Gastos por mês</h2>
+        <p class="dica">Cada barra é a soma de um mês.</p>
+        <!-- O JavaScript coloca as barras aqui dentro. -->
+        <div id="grafico-meses" class="grafico"></div>
+      </article>
+
+      <article class="cartao grafico-cartao">
+        <h2>Gastos por categoria</h2>
+        <p class="dica">Cada barra é uma categoria (comida, casa, pessoal...).</p>
+        <!-- O JavaScript coloca as barras aqui dentro. -->
+        <div id="grafico-categorias" class="grafico"></div>
+      </article>
+
+    </section>
+
+    <!-- Rodapé simples, só para explicar de onde vêm os dados. -->
+    <footer class="rodape">
+      <p>
+        Fonte: <code>output/financeiro.csv</code> ·
+        gerado pelo workflow em <code>scripts/pipeline.py</code>
+      </p>
+    </footer>
+
+  </main>
+
+  <!--
+    O <script> vem no fim do body para garantir que o HTML já foi lido
+    antes de o JavaScript começar a procurar elementos na página.
+  -->
+  <script src="app.js"></script>
+</body>
+</html>

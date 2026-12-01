@@ -1,0 +1,298 @@
+/* ==========================================================================
+   styles.css — a "roupa" da página
+   ==========================================================================
+   O HTML decide O QUE aparece.
+   O CSS decide COMO aparece: cores, espaços, tamanhos, posição.
+
+   Este arquivo não tem nenhuma regra de gasto. Se quiser mudar só a aparência,
+   mexa aqui. Se quiser mudar os dados, mexa no pipeline ou nas regras.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1) VARIÁVEIS DE COR
+   --------------------------------------------------------------------------
+   ":root" é o lugar mais alto da página.
+   As variáveis (começam com --) são como "apelidos" para valores.
+   Vantagem: se eu mudar --verde aqui, todas as barras verdes mudam juntas.
+   -------------------------------------------------------------------------- */
+:root {
+  --fundo: #f5f7fa;        /* cor de fundo da página */
+  --cartao: #ffffff;       /* cor dos cartões brancos */
+  --texto: #1f2933;        /* cor do texto principal */
+  --suave: #667085;        /* cor de textos secundários */
+  --linha: #e4e7ec;        /* cor da "trilha" das barras */
+  --verde: #2f9e44;        /* cor padrão das barras de mês */
+  --borda: #eaecf0;        /* cor da borda dos cartões */
+
+  /* Cores das categorias. Cada categoria tem a sua. */
+  --comida: #2f80ed;
+  --pessoal: #9b51e0;
+  --casa: #f2994a;
+  --limpeza: #00a8a8;
+  --outros: #98a2b3;
+}
+
+/* --------------------------------------------------------------------------
+   2) RESET PEQUENO
+   --------------------------------------------------------------------------
+   Por padrão o navegador coloca margens esquisitas. Aqui nós as limpamos.
+   "box-sizing: border-box" faz com que padding e borda contem dentro da
+   largura definida. Isso evita surpresas no layout.
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  /* system-ui usa a fonte nativa do sistema: rápida e sem download. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   3) ESTRUTURA GERAL
+   --------------------------------------------------------------------------
+   .app é a caixa principal. max-width impede que a página fique larga demais
+   num monitor grande. margin: auto centraliza. padding cria respiro nas bordas.
+   -------------------------------------------------------------------------- */
+.app {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+/* --------------------------------------------------------------------------
+   4) CABEÇALHO
+   -------------------------------------------------------------------------- */
+.cabecalho {
+  margin-bottom: 24px;
+}
+
+.etiqueta {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.subtitulo {
+  margin: 8px 0 0;
+  max-width: 680px;
+  color: var(--suave);
+}
+
+/* <code> é usado para mostrar nomes de arquivos e comandos. */
+code {
+  background: #eef2f7;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.92em;
+}
+
+/* --------------------------------------------------------------------------
+   5) MENSAGENS DE ESTADO E ERRO
+   --------------------------------------------------------------------------
+   Elas começam escondidas (atributo hidden no HTML).
+   Quando o JavaScript tira o hidden, essas regras fazem elas aparecerem.
+   -------------------------------------------------------------------------- */
+.estado {
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.erro {
+  background: #fff4f4;
+  border: 1px solid #fecdca;
+  color: #b42318;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+/* "[hidden]" significa: se o elemento tiver o atributo hidden, esconda. */
+[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   6) CARTÕES
+   --------------------------------------------------------------------------
+   "grid" é um sistema de caixas em linhas e colunas.
+   "repeat(auto-fit, minmax(200px, 1fr))" quer dizer:
+     - cada cartão tem pelo menos 200px;
+     - se sobrar espaço, eles crescem e dividem igualmente;
+     - se a tela for estreita, eles quebram para a linha de baixo sozinhos.
+   Isso é chamado de layout responsivo.
+   -------------------------------------------------------------------------- */
+.cartoes,
+.graficos {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cartoes {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.graficos {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 1px;
+  padding: 18px 20px;
+  /* Sombra leve para dar a ideia de cartão "levantado". */
+  /* box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04); */
+}
+
+.cartao h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--suave);
+}
+
+.cartao strong {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.cartao p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--suave);
+}
+
+/* --------------------------------------------------------------------------
+   7) GRÁFICOS DE BARRAS
+   --------------------------------------------------------------------------
+   Cada linha do gráfico tem 3 colunas:
+     [ rótulo ] [ trilha com a barra ] [ valor ]
+
+   A trilha é a "caixa cinza" de fundo.
+   A barra é a parte colorida por cima. O JavaScript define a largura dela
+   em porcentagem (ex.: 75% do máximo).
+   -------------------------------------------------------------------------- */
+.grafico {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.dica {
+  margin-top: 6px !important;
+}
+
+.barra-linha {
+  display: grid;
+  grid-template-columns: 70px 1fr 88px;
+  align-items: center;
+  gap: 10px;
+}
+
+.barra-rotulo {
+  font-size: 13px;
+  font-weight: 600;
+  /* Se o rótulo for grande, ele é cortado com "..." em vez de quebrar. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barra-faixa {
+  height: 16px;
+  background: var(--linha);
+  border-radius: 999px; /* número grande = borda bem arredondada */
+  overflow: hidden;     /* impede que a barra colorida vaze da trilha */
+}
+
+.barra-preenchimento {
+  height: 100%;
+  width: 0; /* começa zerado; o JavaScript muda para o valor real */
+  border-radius: 999px;
+  min-width: 2px; /* para valores pequenos ainda aparecerem */
+  background: var(--outros);
+  /* Transição suave: quando a largura muda, o olho acompanha. */
+  transition: width 500ms ease;
+}
+
+/* Barras do gráfico de meses usam a cor verde padrão. */
+.barra-preenchimento[data-tipo="mes"] {
+  background: var(--verde);
+}
+
+/* No gráfico de categorias, cada categoria ganha uma cor.
+   O atributo data-categoria é criado pelo JavaScript. */
+.barra-preenchimento[data-categoria="comida"] {
+  background: var(--comida);
+}
+
+.barra-preenchimento[data-categoria="pessoal"] {
+  background: var(--pessoal);
+}
+
+.barra-preenchimento[data-categoria="casa"] {
+  background: var(--casa);
+}
+
+.barra-preenchimento[data-categoria="produtos-limpeza"] {
+  background: var(--limpeza);
+}
+
+.barra-valor {
+  text-align: right;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums; /* números alinhados como numa tabela */
+  color: var(--suave);
+}
+
+/* --------------------------------------------------------------------------
+   8) RODAPÉ
+   -------------------------------------------------------------------------- */
+.rodape {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--suave);
+}
+
+/* --------------------------------------------------------------------------
+   9) TELAS PEQUENAS (celular)
+   --------------------------------------------------------------------------
+   @media é uma "condição": estas regras só valem se a largura da tela
+   for menor que 600px. Aqui nós encolhemos os rótulos e os valores.
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .app {
+    padding: 24px 14px 36px;
+  }
+
+  .cabecalho h1 {
+    font-size: 26px;
+  }
+
+  .barra-linha {
+    grid-template-columns: 54px 1fr 72px;
+    gap: 8px;
+  }
+
+  .barra-rotulo,
+  .barra-valor {
+    font-size: 11px;
+  }
+}
