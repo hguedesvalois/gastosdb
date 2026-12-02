@@ -1,22 +1,22 @@
 # =============================================================================
 # pipeline.py — o "coração" do workflow
 # =============================================================================
-# O que é este arquivo?
-#   É um "script": um texto com instruções que o computador executa de cima
-#   para baixo, como uma receita de bolo ou uma linha de montagem.
-#
-# O que ele faz, em uma frase:
-#   Pega 3 arquivos de origem, transforma todos no mesmo formato e gera
-#   um único arquivo: output/financeiro.csv.
-#
-# IMPORTANTE:
-#   As regras de classificação NÃO ficam aqui. Elas ficam em rules.py.
-#   Assim você ajusta o "que é gasto" sem precisar entender este arquivo.
-# =============================================================================
+  # O que é este arquivo?
+  #   É um "script": um texto com instruções que o computador executa de cima
+  #   para baixo, como uma receita de bolo ou uma linha de montagem.
+  #
+  # O que ele faz, em uma frase:
+  #   Pega 3 arquivos de origem, transforma todos no mesmo formato e gera
+  #   um único arquivo: output/financeiro.csv.
+  #
+  # IMPORTANTE:
+  #   As regras de classificação NÃO ficam aqui. Elas ficam em rules.py.
+  #   Assim você ajusta o "que é gasto" sem precisar entender este arquivo.
+  # =============================================================================
 
-# "from __future__ import annotations" é uma permissão para usarmos nomes de
-# tipos (como list[dict]) antes de eles serem definidos. Não muda o resultado;
-# só evita um erro em versões mais antigas do Python.
+  # "from __future__ import annotations" é uma permissão para usarmos nomes de
+  # tipos (como list[dict]) antes de eles serem definidos. Não muda o resultado;
+  # só evita um erro em versões mais antigas do Python.
 from __future__ import annotations
 
 # "import" significa: "pegue uma ferramenta pronta e deixe disponível aqui".
