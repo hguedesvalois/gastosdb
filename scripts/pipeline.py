@@ -45,10 +45,10 @@ from rules import (
 # -----------------------------------------------------------------------------
 # 1) ONDE ESTÃO OS ARQUIVOS
 # -----------------------------------------------------------------------------
-# __file__ é o caminho deste próprio arquivo.
-# ".parents[1]" significa: suba duas pastas a partir daqui.
-#   scripts/pipeline.py  ->  pasta "scripts"  ->  pasta raiz do projeto
-# Isso garante que o programa funcione mesmo se você rodar de outra pasta.
+  # __file__ é o caminho deste próprio arquivo.
+  # ".parents[1]" significa: suba duas pastas a partir daqui.
+  #   scripts/pipeline.py  ->  pasta "scripts"  ->  pasta raiz do projeto
+  # Isso garante que o programa funcione mesmo se você rodar de outra pasta.
 RAIZ = Path(__file__).resolve().parents[1]
 
 # Agora montamos os caminhos completos usando a raiz como ponto de partida.
@@ -60,8 +60,8 @@ NOME_HISTORICO = "Financeiro2025-2026.xlsx - Gastos.csv"
 NOME_WISE = "transaction-history.csv"
 
 # O arquivo do Santander tem data e hora no nome (ex.: ...2026-11-19T14_19...).
-# Por isso usamos um "curinga": SANTANDER*.xls quer dizer
-# "qualquer arquivo que comece com SANTANDER e termine com .xls".
+  # Por isso usamos um "curinga": SANTANDER*.xls quer dizer
+  # "qualquer arquivo que comece com SANTANDER e termine com .xls".
 PADRAO_SANTANDER = "SANTANDER*.xls"
 
 # Cabeçalho do arquivo final. Precisa ser igual ao do histórico para que
@@ -71,8 +71,8 @@ CABECALHO = ["Gastos", "Valor(€)", "Descrição", "Data"]
 
 # Os cabeçalhos do histórico podem vir com acento ou com o símbolo do euro.
 # Este dicionário funciona como um "tradutor":
-#   chave = como veio no arquivo | valor = como queremos chamar no programa.
-# Assim "Valor(€)", "valor(e)" e "valor" viram todos apenas "valor".
+  # chave = como veio no arquivo | valor = como queremos chamar no programa.
+  # Assim "Valor(€)", "valor(e)" e "valor" viram todos apenas "valor".
 RENOMEAR_HISTORICO = {
     "gastos": "gastos",
     "valor(€)": "valor",
@@ -87,11 +87,11 @@ RENOMEAR_HISTORICO = {
 # -----------------------------------------------------------------------------
 # 2) FUNÇÕES PEQUENAS DE CONVERSÃO
 # -----------------------------------------------------------------------------
-# O que é uma função?
-#   É um "aparelho" com nome: você entrega uma coisa (parâmetro), ele faz
-#   um trabalho e devolve outra coisa (return).
-# Cada banco escreve valor e data de um jeito diferente. Estas funções
-# "traduzem" tudo para o mesmo padrão antes de montarmos a tabela final.
+  # O que é uma função?
+  #   É um "aparelho" com nome: você entrega uma coisa (parâmetro), ele faz
+  #   um trabalho e devolve outra coisa (return).
+  # Cada banco escreve valor e data de um jeito diferente. Estas funções
+  # "traduzem" tudo para o mesmo padrão antes de montarmos a tabela final.
 
 def valor_para_numero(valor: object) -> float:
     """Transforma textos como '30,61' no número 30.61.
@@ -106,7 +106,7 @@ def valor_para_numero(valor: object) -> float:
       - "1.234,56" -> "1234.56" (ponto é milhar, vírgula é decimal)
       - 30 (já é número) -> continua 30.0
     """
-    # str() transforma qualquer coisa em texto.
+    # str() transforma python object em texto.
     # strip() tira espaços nas bordas. replace() substitui pedaços do texto.
     texto = str(valor).strip().replace("€", "").replace(" ", "")
 
@@ -139,11 +139,11 @@ def numero_para_valor(valor: float) -> str:
 def data_historico(texto: object) -> date:
     """Converte a data do nosso histórico antigo.
 
-    Formato de lá: 03-09-26
-    Leitura correta: mês=03, dia=09, ano=2026 (9 de março).
+      Formato de lá: 03-09-26
+      Leitura correta: mês=03, dia=09, ano=2026 (9 de março).
 
-    "%m-%d-%y" é a "receita" para o Python:
-      %m = mês com dois dígitos | %d = dia | %y = ano com dois dígitos.
+      "%m-%d-%y" é a "receita" para o Python:
+        %m = mês com dois dígitos | %d = dia | %y = ano com dois dígitos.
     """
     return datetime.strptime(str(texto).strip(), "%m-%d-%y").date()
 
@@ -151,29 +151,29 @@ def data_historico(texto: object) -> date:
 def data_santander(texto: object) -> date:
     """Converte a data do extrato do Santander.
 
-    Formato de lá: 19/11/2026
-    Leitura correta: dia=19, mês=11, ano=2026 (19 de novembro).
+      Formato de lá: 19/11/2026
+      Leitura correta: dia=19, mês=11, ano=2026 (19 de novembro).
 
-    "%d/%m/%Y" = dia/mês/ano com o ano completo (4 dígitos).
-    """
+      "%d/%m/%Y" = dia/mês/ano com o ano completo (4 dígitos).
+      """
     return datetime.strptime(str(texto).strip(), "%d/%m/%Y").date()
 
 
 def data_wise(texto: object) -> date:
     """Converte a data da Wise — este é o caso mais complicado.
 
-    A Wise exportou datas MISTURADAS no mesmo arquivo:
-      11/16/26  -> 16 de novembro (aqui é mês/dia, porque 16 não pode ser mês)
-      10/11/26  -> 10 de novembro (aqui é dia/mês, porque 11 pode ser mês)
-      8/30/26   -> 30 de agosto   (30 não pode ser mês)
+      A Wise exportou datas MISTURADAS no mesmo arquivo:
+        11/16/26  -> 16 de novembro (aqui é mês/dia, porque 16 não pode ser mês)
+        10/11/26  -> 10 de novembro (aqui é dia/mês, porque 11 pode ser mês)
+        8/30/26   -> 30 de agosto   (30 não pode ser mês)
 
-    Como sabemos? As linhas vêm em ordem decrescente de data.
-    Se lêssemos "10/11/26" como 10 de outubro, a ordem quebraria.
+      Como sabemos? As linhas vêm em ordem decrescente de data.
+      Se lêssemos "10/11/26" como 10 de outubro, a ordem quebraria.
 
-    O código abaixo decide pelo número que passa de 12:
-      se o SEGUNDO número é > 12, ele é o dia -> formato mês/dia;
-      se o PRIMEIRO número é > 12, ele é o dia -> formato mês/dia invertido;
-      se os dois são <= 12, assumimos dia/mês (formato europeu).
+      O código abaixo decide pelo número que passa de 12:
+        se o SEGUNDO número é > 12, ele é o dia -> formato mês/dia;
+        se o PRIMEIRO número é > 12, ele é o dia -> formato mês/dia invertido;
+        se os dois são <= 12, assumimos dia/mês (formato europeu).
     """
     # Cada linha vem como "11/16/26 14:19". split()[0] pega só "11/16/26".
     pedaco = str(texto).strip().split()[0]
@@ -199,20 +199,20 @@ def data_wise(texto: object) -> date:
 # -----------------------------------------------------------------------------
 # 3) AS LINHAS DA NOSSA TABELA
 # -----------------------------------------------------------------------------
-# O que é um dicionário?
-#   É uma "caixa com etiquetas". Em vez de guardar coisas pela posição,
-#   guardamos pelo nome: linha["gastos"], linha["valor"], etc.
-#   Fica muito mais fácil de ler do que uma lista de números soltos.
-#
-# Toda linha que passa pelo programa vira um dicionário com estas etiquetas:
-#   gastos    -> nome da loja/conta (ex.: "Mercadona")
-#   valor     -> número positivo (ex.: 30.61)
-#   descricao -> categoria (comida, pessoal, casa, produtos-limpeza)
-#   data      -> uma data do tipo date
-#   origem    -> de onde veio (historico, santander ou wise)
-#   incluida  -> True se entra na tabela final, False se foi descartada
-#   motivo    -> por que foi descartada ou por que precisa de revisão
-#   raw       -> o texto original, para conferência
+  # O que é um dicionário?
+  #   É uma "caixa com etiquetas". Em vez de guardar coisas pela posição,
+  #   guardamos pelo nome: linha["gastos"], linha["valor"], etc.
+  #   Fica muito mais fácil de ler do que uma lista de números soltos.
+  #
+  # Toda linha que passa pelo programa vira um dicionário com estas etiquetas:
+  #   gastos    -> nome da loja/conta (ex.: "Mercadona")
+  #   valor     -> número positivo (ex.: 30.61)
+  #   descricao -> categoria (comida, pessoal, casa, produtos-limpeza)
+  #   data      -> uma data do tipo date
+  #   origem    -> de onde veio (historico, santander ou wise)
+  #   incluida  -> True se entra na tabela final, False se foi descartada
+  #   motivo    -> por que foi descartada ou por que precisa de revisão
+  #   raw       -> o texto original, para conferência
 
 def linha_gasto(
     gastos: str,
@@ -225,11 +225,11 @@ def linha_gasto(
 ) -> dict:
     """Monta uma linha que VAI para a tabela final.
 
-    - abs() garante que o valor seja positivo. No extrato do Santander as
-      saídas vêm com sinal de menos (-52.85), mas na tabela queremos 52.85.
-    - round(..., 2) arredonda para 2 casas decimais (centavos).
-    - motivo fica vazio na maioria dos casos. Quando não está vazio, é um
-      aviso: "confira esta classificação".
+      - abs() garante que o valor seja positivo. No extrato do Santander as
+        saídas vêm com sinal de menos (-52.85), mas na tabela queremos 52.85.
+      - round(..., 2) arredonda para 2 casas decimais (centavos).
+      - motivo fica vazio na maioria dos casos. Quando não está vazio, é um
+        aviso: "confira esta classificação".
     """
     return {
         "gastos": str(gastos).strip(),
@@ -408,9 +408,9 @@ def ler_santander(caminho: Path) -> list[dict]:
 def ler_wise(caminho: Path) -> list[dict]:
     """Lê o histórico da Wise (transaction-history.csv).
 
-    A Wise já traz uma coluna "Category" (Groceries, Shopping, Transport...).
-    Usamos essa categoria como PLANO B, quando o nome da loja não casar
-    com nenhuma regra nossa.
+      A Wise já traz uma coluna "Category" (Groceries, Shopping, Transport...).
+      Usamos essa categoria como PLANO B, quando o nome da loja não casar
+      com nenhuma regra nossa.
     """
     tabela = pd.read_csv(caminho, encoding="utf-8-sig")
     linhas: list[dict] = []
